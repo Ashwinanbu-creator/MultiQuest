@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MultiQuest: Claude and ChatGPT, working together on your Mac</title>
+  <meta name="description" content="MultiQuest is a Mac app where Claude and ChatGPT work together for you and your team. One leads, the other reviews, and you get the finished result. Runs on your own plans.">
+  <meta name="theme-color" content="#0f0c0b">
+  <meta property="og:title" content="MultiQuest: two AIs, one room">
+  <meta property="og:description" content="Claude and ChatGPT, working together for you and your team. A Mac app.">
+  <meta property="og:image" content="assets/app-icon.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="config.js?v=7"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-sidebar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol>
+<symbol id="i-dial" viewBox="0 0 24 24"><path d="M15.6 2.7a10 10 0 1 0 5.7 5.7" /> <circle cx="12" cy="12" r="2" /> <path d="M13.4 10.6 19 5" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-drive" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol>
+<symbol id="i-clapper" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="i-sunmoon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol>
+</svg>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a class="nav-brand" href="#top" aria-label="MultiQuest home">
+      <img src="assets/wordmark-dark.png" alt="MultiQuest" width="150" height="31">
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#video">Video</a>
+      <a href="#team">Team</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn btn-small btn-download" data-download href="#download">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-download-label>Download</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- ============ HERO + WINDOW REVEAL (pinned) ============ -->
+    <section class="scene scene-reveal" data-scene="reveal" aria-label="MultiQuest">
+      <div class="sticky">
+        <div class="aurora" aria-hidden="true">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <div class="hero-icon" aria-hidden="true">
+            <img src="assets/app-icon.png" alt="" width="112" height="112">
+            <span class="hero-icon-glow"></span>
+          </div>
+          <p class="eyebrow"><span class="dot"></span> A Mac app for you and your team</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="word">Two</span> <span class="word">AIs.</span></span>
+            <span class="line"><span class="word">One</span> <span class="word grad">room.</span></span>
+          </h1>
+          <p class="hero-sub">Claude and ChatGPT, working together for you. One leads, the other reviews in private, and you get the finished result.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-download magnetic" data-download href="#download">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-download-label>Download for Mac</span>
+              <span class="soon" data-download-soon>Coming soon</span>
+            </a>
+            <a class="btn btn-ghost" href="#how">See how it works
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <p class="hero-meta" data-download-meta>macOS 14 Sonoma or later · Uses your own Claude and ChatGPT plans</p>
+        </div>
+
+        <div class="reveal-stage">
+          <div class="window-fit" data-fit>
+            <div class="window-tilt">
+              <div data-window="done"></div>
+            </div>
+          </div>
+          <div class="float-chip chip-a"><span class="ico ico-claude" aria-hidden="true"></span> Claude leads code</div>
+          <div class="float-chip chip-b"><span class="ico ico-gpt" aria-hidden="true"></span> ChatGPT leads design</div>
+          <div class="float-chip chip-c"><span class="pulse"></span> Live plan usage</div>
+          <div class="float-chip chip-d"><svg class="i"><use href="#i-lock"/></svg> Your Mac, your plans</div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee-band" aria-label="Things people ask">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>“Build me a SwiftUI habit tracker”</span><i></i>
+          <span>“Write the copy for our bakery site”</span><i></i>
+          <span>“Storyboard a 30-second launch ad”</span><i></i>
+          <span>“Fix the failing tests in this repo”</span><i></i>
+          <span>“Design a warm, minimal hero”</span><i></i>
+          <span>“Turn these notes into a pitch”</span><i></i>
+          <span>“Build me a SwiftUI habit tracker”</span><i></i>
+          <span>“Write the copy for our bakery site”</span><i></i>
+          <span>“Storyboard a 30-second launch ad”</span><i></i>
+          <span>“Fix the failing tests in this repo”</span><i></i>
+          <span>“Design a warm, minimal hero”</span><i></i>
+          <span>“Turn these notes into a pitch”</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW THE ROOM WORKS (pinned, scroll-scrubbed) ============ -->
+    <section class="scene scene-room" id="how" data-scene="room" aria-label="How the Room works">
+      <div class="sticky">
+        <div class="room-layout">
+          <div class="room-copy">
+            <p class="kicker">How the Room works</p>
+            <h2 class="section-title">Just ask. <span class="grad">They work it out.</span></h2>
+            <ol class="room-steps">
+              <li data-step="0">
+                <span class="num">01</span>
+                <div><h3>You ask once</h3><p>Type what you need in the Room, or say it with voice input. Attach files if you like.</p></div>
+              </li>
+              <li data-step="1">
+                <span class="num">02</span>
+                <div><h3>The right AI takes the lead</h3><p>Code goes to Claude. Design, stories and website copy go to ChatGPT. Video gets both.</p></div>
+              </li>
+              <li data-step="2">
+                <span class="num">03</span>
+                <div><h3>They talk it through in private</h3><p>The partner reviews and helps. Open the work card to read their conversation, live while they work.</p></div>
+              </li>
+              <li data-step="3">
+                <span class="num">04</span>
+                <div><h3>You get the finished result</h3><p>The lead brings you one answer, already reviewed. No copy-pasting between two chat windows.</p></div>
+              </li>
+            </ol>
+            <div class="room-progress" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="room-stage">
+            <div class="window-fit" data-fit>
+              <div data-window="live"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO LEADS ============ -->
+    <section class="section leads" aria-label="Who leads">
+      <div class="container">
+        <p class="kicker reveal-up">Automatic lead</p>
+        <h2 class="section-title reveal-up">Each AI does <span class="grad">what it does best.</span></h2>
+        <p class="section-sub reveal-up">MultiQuest reads your request and picks who leads. You can also set a fixed lead and a step limit in the sidebar.</p>
+        <div class="lead-grid">
+          <article class="lead-card tilt reveal-up" style="--d:0">
+            <div class="lead-top"><span class="tag">Tech</span><span class="who claude"><span class="ico ico-claude" aria-hidden="true"></span>Claude leads</span></div>
+            <h3>Code and technical work</h3>
+            <p>Apps, scripts, data and automation. ChatGPT reviews the work before it reaches you.</p>
+            <pre class="lead-code"><code><span class="k">func</span> <span class="f">ship</span>() <span class="k">async throws</span> {
+  <span class="k">try await</span> tests.<span class="f">run</span>()
+}</code></pre>
+          </article>
+          <article class="lead-card tilt reveal-up" style="--d:1">
+            <div class="lead-top"><span class="tag">Design</span><span class="who gpt"><span class="ico ico-gpt" aria-hidden="true"></span>ChatGPT leads</span></div>
+            <h3>Design and brand</h3>
+            <p>UI, layout, images and brand ideas. Claude checks the details and what is buildable.</p>
+            <div class="lead-swatches"><i style="--c:#3b2a22"></i><i style="--c:#a4643c"></i><i style="--c:#e9c9a6"></i><i style="--c:#f6efe7"></i></div>
+          </article>
+          <article class="lead-card tilt reveal-up" style="--d:2">
+            <div class="lead-top"><span class="tag">Writing</span><span class="who gpt"><span class="ico ico-gpt" aria-hidden="true"></span>ChatGPT leads</span></div>
+            <h3>Stories and website copy</h3>
+            <p>Articles, scripts and taglines. Claude reviews tone, facts and structure.</p>
+            <p class="lead-quote">“Roasted slow. Shared fast.”</p>
+          </article>
+          <article class="lead-card tilt reveal-up" style="--d:3">
+            <div class="lead-top"><span class="tag">Video</span><span class="who both"><span class="ico ico-claude" aria-hidden="true"></span><span class="ico ico-gpt" aria-hidden="true"></span>Both</span></div>
+            <h3>Film, animation and ads</h3>
+            <p>Both AIs, stage by stage, with files saved in your project’s <code>video/</code> folder.</p>
+            <div class="lead-film"><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+        <p class="lead-note reveal-up">Quick questions skip the review and are answered straight away.</p>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (pinned horizontal scroll) ============ -->
+    <section class="scene scene-features" id="features" data-scene="features" aria-label="Features">
+      <div class="sticky">
+        <div class="features-head">
+          <p class="kicker">Features</p>
+          <h2 class="section-title">Everything in one window.</h2>
+          <div class="features-count" aria-hidden="true"><span data-feature-index>01</span> / <span>08</span></div>
+        </div>
+        <div class="features-track" data-track>
+
+          <article class="feature">
+            <div class="feature-visual vis-usage">
+              <div class="mini-card">
+                <div class="mc-head"><span class="logo-tile claude" aria-hidden="true"></span><div><b>Claude</b> <em class="plan claude">Max</em><small class="ok">Connected</small></div></div>
+                <div class="bar"><span>5-hour</span><div class="track"><i style="--v:.34;--c:var(--claude)"></i></div><span>34%</span></div>
+                <div class="bar"><span>Weekly</span><div class="track"><i style="--v:.12;--c:var(--claude)"></i></div><span>12%</span></div>
+              </div>
+              <div class="mini-card">
+                <div class="mc-head"><span class="logo-tile gpt" aria-hidden="true"></span><div><b>ChatGPT</b> <em class="plan gpt">Plus</em><small class="ok">Connected</small></div></div>
+                <div class="bar"><span>5-hour</span><div class="track"><i style="--v:.58;--c:var(--gpt)"></i></div><span>58%</span></div>
+                <div class="bar"><span>Weekly</span><div class="track"><i style="--v:.27;--c:var(--gpt)"></i></div><span>27%</span></div>
+              </div>
+            </div>
+            <h3>Real plan usage, always in view</h3>
+            <p>The sidebar shows each plan’s real 5-hour and weekly limits, read from the official CLIs. Checking them uses no quota.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-access">
+              <div class="radio-list">
+                <div class="radio"><span class="r"></span><div><b>Read only</b><small>Look, don’t touch</small></div></div>
+                <div class="radio"><span class="r"></span><div><b>Edit project</b><small>Change files in this folder</small></div></div>
+                <div class="radio warn"><span class="r"></span><div><b>Full Mac access</b><small>Asks you to confirm first</small></div></div>
+              </div>
+            </div>
+            <h3>You decide what they may touch</h3>
+            <p>Read only, Edit project, or Full Mac access. Switch any time with <code>/access</code>.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-tools">
+              <div class="tool-row"><span class="tool-ico t1"></span><div><b>Higgsfield</b><small>Video and image generation</small></div><span class="pill on">Connected</span></div>
+              <div class="tool-row"><span class="tool-ico t2"></span><div><b>Magnific</b><small>Upscaling</small></div><span class="pill">Connect</span></div>
+              <div class="tool-row url"><span class="tool-ico t3"><svg class="i"><use href="#i-plus"/></svg></span><div class="fake-input">https://your-mcp-server.com/mcp<span class="caret"></span></div></div>
+            </div>
+            <h3>One set of tools for both AIs</h3>
+            <p>Connect MCP servers once and Claude and ChatGPT can both use them. One click for Higgsfield and Magnific, or paste any server URL.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-side">
+              <div class="side-tabs"><span><span class="duo"><span class="logo-tile claude xs" aria-hidden="true"></span><span class="logo-tile gpt xs" aria-hidden="true"></span></span>Room</span><span class="on"><span class="side-ico"><span class="logo-tile claude xs" aria-hidden="true"></span><svg class="i bub"><use href="#i-chats"/></svg></span>Side chat</span></div>
+              <div class="side-msg me">Can you ask ChatGPT to rewrite the tagline?</div>
+              <div class="side-msg ai"><span class="logo-tile claude sm" aria-hidden="true"></span><span>Sure. Handing that to ChatGPT now…</span></div>
+              <div class="side-hand"><span class="logo-tile claude sm" aria-hidden="true"></span><span class="arrow"></span><span class="logo-tile gpt sm" aria-hidden="true"></span></div>
+            </div>
+            <h3>Side chats that know the Room</h3>
+            <p>Talk to Claude or ChatGPT directly with ⌘2 and ⌘3. Each knows the project and what happened in the Room, and can hand work to the other.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-slash">
+              <div class="slash-pop">
+                <div class="sl"><svg class="i"><use href="#i-cpu"/></svg><kbd>/model</kbd><span>Choose Claude’s or ChatGPT’s model</span></div>
+                <div class="sl"><svg class="i"><use href="#i-dial"/></svg><kbd>/effort</kbd><span>Choose how hard they think</span></div>
+                <div class="sl"><svg class="i"><use href="#i-users"/></svg><kbd>/lead</kbd><span>Who leads in the Room</span></div>
+                <div class="sl"><svg class="i"><use href="#i-chats"/></svg><kbd>/side</kbd><span>New side chat</span></div>
+                <div class="sl"><svg class="i"><use href="#i-gauge"/></svg><kbd>/usage</kbd><span>Show plan usage in the chat</span></div>
+              </div>
+              <div class="slash-input">/<span class="caret"></span></div>
+            </div>
+            <h3>Slash commands for everything</h3>
+            <p>Pick models, effort, lead, access, theme and zoom without leaving the keyboard. Type <code>$</code> to call a connected tool.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-voice">
+              <div class="attach"><span class="file"><svg class="i"><use href="#i-clip"/></svg>brief.pdf</span><span class="file"><svg class="i"><use href="#i-clip"/></svg>moodboard.png</span><span class="file"><svg class="i"><use href="#i-clip"/></svg>notes.md</span></div>
+              <div class="composer-mini">
+                <span class="cbtn"><svg class="i"><use href="#i-plus"/></svg></span>
+                <span class="listening">Listening…</span>
+                <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="cbtn live"><svg class="i"><use href="#i-wave"/></svg></span>
+                <span class="cbtn send-btn"><svg class="i"><use href="#i-arrow-up"/></svg></span>
+              </div>
+            </div>
+            <h3>Speak it, attach it</h3>
+            <p>Voice input for when typing is slower than talking. Attach files up to 500 MB, and images show right in the chat.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-notify">
+              <div class="notif">
+                <img src="assets/app-icon.png" alt="" width="34" height="34">
+                <div><b>MultiQuest</b><span>ChatGPT finished: the Kaapi Lab hero is ready for you.</span></div>
+                <small>now</small>
+              </div>
+              <div class="notif n2">
+                <img src="assets/app-icon.png" alt="" width="34" height="34">
+                <div><b>MultiQuest</b><span>Claude needs your go to continue.</span></div>
+                <small>2m</small>
+              </div>
+            </div>
+            <h3>Go do something else</h3>
+            <p>Long jobs run in the background. MultiQuest tells you when the work is done, or when they need your answer.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-visual vis-theme">
+              <div class="theme-win light"><i></i><i></i><i></i></div>
+              <div class="theme-win dark"><i></i><i></i><i></i></div>
+              <div class="zoom-chip">⌘+ &nbsp;⌘− &nbsp;⌘0</div>
+            </div>
+            <h3>Light, dark and zoom</h3>
+            <p>Match your Mac or pick a theme. Zoom the whole app in and out, with keyboard shortcuts for everything.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO PIPELINE (pinned) ============ -->
+    <section class="scene scene-video" id="video" data-scene="video" aria-label="Video pipeline">
+      <div class="sticky">
+        <div class="container video-wrap">
+          <p class="kicker">Video, stage by stage</p>
+          <h2 class="section-title">From an idea to a <span class="grad">finished film.</span></h2>
+          <p class="section-sub">Both AIs work through five stages, with files saved as they go. Before generating, MultiQuest pauses for your “go”, because that can spend credits.</p>
+
+          <div class="pipeline">
+            <div class="pipe-line"><span></span></div>
+            <div class="stage" data-stage="0"><span class="s-ico"><svg class="i"><use href="#i-pen"/></svg></span><b>Story</b><small>Idea, beats and tone</small></div>
+            <div class="stage" data-stage="1"><span class="s-ico"><svg class="i"><use href="#i-clapper"/></svg></span><b>Shot list &amp; camera</b><small>Every shot, lens and move</small></div>
+            <div class="stage" data-stage="2"><span class="s-ico"><svg class="i"><use href="#i-grid"/></svg></span><b>Storyboard</b><small>Frames you can see</small></div>
+            <div class="stage" data-stage="3"><span class="s-ico"><svg class="i"><use href="#i-layers"/></svg></span><b>Blockout</b><small>Timing and layout</small></div>
+            <div class="stage" data-stage="4"><span class="s-ico"><svg class="i"><use href="#i-sparkles"/></svg></span><b>Generation</b><small>After your go</small></div>
+          </div>
+
+          <div class="video-panel">
+            <div class="vp-files">
+              <div class="vp-title">video/</div>
+              <div class="vp-file" data-file="0">01-story.md</div>
+              <div class="vp-file" data-file="1">02-shot-list.md</div>
+              <div class="vp-file" data-file="2">03-storyboard/</div>
+              <div class="vp-file" data-file="3">04-blockout.md</div>
+              <div class="vp-file" data-file="4">05-final.mp4</div>
+            </div>
+            <div class="vp-board">
+              <div class="frames">
+                <figure class="frame f1">
+                  <img src="https://images.unsplash.com/photo-1633437805600-2c58bf56663c?w=640&amp;h=400&amp;fit=crop&amp;q=75&amp;auto=format" alt="Coffee farm on green hills" loading="lazy" decoding="async">
+                  <span class="f-num">01</span><span class="f-shot">Wide</span>
+                  <figcaption>Hillside farm at dawn</figcaption>
+                </figure>
+                <figure class="frame f2">
+                  <img src="https://images.unsplash.com/photo-1607681034540-2c46cc71896d?w=640&amp;h=400&amp;fit=crop&amp;q=75&amp;auto=format" alt="Fresh beans scooped from a roaster" loading="lazy" decoding="async">
+                  <span class="f-num">02</span><span class="f-shot">Close-up</span>
+                  <figcaption>Beans leave the roaster</figcaption>
+                </figure>
+                <figure class="frame f3">
+                  <img src="https://images.unsplash.com/photo-1560354291-c2b9d7e44181?w=640&amp;h=400&amp;fit=crop&amp;q=75&amp;auto=format" alt="Water poured over coffee in a dripper" loading="lazy" decoding="async">
+                  <span class="f-num">03</span><span class="f-shot">Macro</span>
+                  <figcaption>The first pour</figcaption>
+                </figure>
+                <figure class="frame f4">
+                  <img src="https://images.unsplash.com/photo-1462917882517-e150004895fa?w=640&amp;h=400&amp;fit=crop&amp;q=75&amp;auto=format" alt="Latte art in a white cup" loading="lazy" decoding="async">
+                  <span class="f-num">04</span><span class="f-shot">Hero</span>
+                  <figcaption>Kaapi Lab, in your hands</figcaption>
+                </figure>
+              </div>
+              <div class="timeline" data-timeline>
+                <div class="tl-ruler"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span></div>
+                <div class="tl-track">
+                  <div class="clip" style="flex:6;background-image:url('https://images.unsplash.com/photo-1633437805600-2c58bf56663c?w=320&amp;h=200&amp;fit=crop&amp;q=60&amp;auto=format')"><span>01 · 6s</span></div>
+                  <div class="clip" style="flex:8;background-image:url('https://images.unsplash.com/photo-1607681034540-2c46cc71896d?w=320&amp;h=200&amp;fit=crop&amp;q=60&amp;auto=format')"><span>02 · 8s</span></div>
+                  <div class="clip" style="flex:7;background-image:url('https://images.unsplash.com/photo-1560354291-c2b9d7e44181?w=320&amp;h=200&amp;fit=crop&amp;q=60&amp;auto=format')"><span>03 · 7s</span></div>
+                  <div class="clip" style="flex:9;background-image:url('https://images.unsplash.com/photo-1462917882517-e150004895fa?w=320&amp;h=200&amp;fit=crop&amp;q=60&amp;auto=format')"><span>04 · 9s</span></div>
+                  <span class="playhead"></span>
+                </div>
+                <div class="tl-audio"><i></i></div>
+              </div>
+              <div class="go-card">
+                <div><b>Ready to generate</b><small>This can spend credits on your tools.</small></div>
+                <span class="go-btn">Go</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM (pinned orbit) ============ -->
+    <section class="scene scene-team" id="team" data-scene="team" aria-label="Team mode">
+      <div class="sticky">
+        <div class="team-layout container">
+          <div class="team-copy">
+            <p class="kicker">Team mode</p>
+            <h2 class="section-title">Up to <span class="count" data-team-count>1</span> people.<br><span class="grad">Two AIs each.</span></h2>
+            <p class="section-sub">Share a project, chat live, and let everyone’s own Claude and ChatGPT help. Invite people with a link. Each person uses their own plans, on their own Mac.</p>
+            <div class="invite">
+              <span class="inv-ico"><svg class="i"><use href="#i-link"/></svg></span>
+              <code>multiquest://join/…</code>
+              <span class="inv-copy"><svg class="i"><use href="#i-link"/></svg>Copy link</span>
+            </div>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <div class="orbit-ring r1"></div>
+            <div class="orbit-ring r2"></div>
+            <img class="orbit-core" src="assets/emblem.png" alt="" width="300" height="300">
+            <div class="orbit-people" data-orbit>
+              <span class="person" style="--i:0;--c:#ec6a43">A</span>
+              <span class="person" style="--i:1;--c:#6b5cf2">M</span>
+              <span class="person" style="--i:2;--c:#1aa37f">S</span>
+              <span class="person" style="--i:3;--c:#f4a285">R</span>
+              <span class="person" style="--i:4;--c:#d97857">J</span>
+              <span class="person" style="--i:5;--c:#3a8ee6">K</span>
+              <span class="person" style="--i:6;--c:#e0a63a">L</span>
+              <span class="person" style="--i:7;--c:#c45ab3">P</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section modes" aria-label="Project modes">
+      <div class="container">
+        <h2 class="section-title center reveal-up">Two ways to run a team project.</h2>
+        <div class="mode-grid">
+          <article class="mode-card reveal-up" style="--d:0">
+            <div class="mode-head"><span class="mode-ico"><svg class="i"><use href="#i-swap"/></svg></span><div><h3>Shared mode</h3><small>Everyone equally</small></div></div>
+            <ul>
+              <li>Files are saved in every member’s folder, kept in sync</li>
+              <li>Any member can approve AI permission requests</li>
+              <li>Everyone can use and change everything</li>
+            </ul>
+          </article>
+          <article class="mode-card admin reveal-up" style="--d:1">
+            <div class="mode-head"><span class="mode-ico"><svg class="i"><use href="#i-crown"/></svg></span><div><h3>Admin mode</h3><small>The creator is in charge</small></div></div>
+            <ul>
+              <li>Files live only in the admin’s folder</li>
+              <li>Only the admin approves permission requests and important actions</li>
+              <li>Members’ changes are sent to the admin as a change set</li>
+            </ul>
+          </article>
+        </div>
+        <p class="lead-note reveal-up">In every mode, other people’s requests never run on your Mac with Full Mac access unless you approve them.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY ============ -->
+    <section class="section privacy" id="privacy" aria-label="Privacy">
+      <div class="container privacy-layout">
+        <div class="privacy-copy">
+          <p class="kicker reveal-up">Privacy</p>
+          <h2 class="section-title reveal-up">Your plans. Your Mac.<br><span class="grad">Your passwords stay yours.</span></h2>
+          <p class="section-sub reveal-up">Each AI runs through its official command-line tool on your Mac, signed in with your own plan. MultiQuest never sees your password.</p>
+        </div>
+        <div class="privacy-grid">
+          <div class="p-card reveal-up" style="--d:0"><span class="p-ico"><svg class="i"><use href="#i-terminal"/></svg></span><h3>Official CLIs</h3><p>Claude Code and Codex, installed and signed in with their own browser sign-in.</p></div>
+          <div class="p-card reveal-up" style="--d:1"><span class="p-ico"><svg class="i"><use href="#i-key"/></svg></span><h3>No surprise API bills</h3><p>API keys in your environment are removed before the CLIs start, so usage always comes from your plan.</p></div>
+          <div class="p-card reveal-up" style="--d:2"><span class="p-ico"><svg class="i"><use href="#i-drive"/></svg></span><h3>Saved on your Mac</h3><p>Conversations are kept per project folder on your Mac. Your project folder holds the real state.</p></div>
+          <div class="p-card reveal-up" style="--d:3"><span class="p-ico"><svg class="i"><use href="#i-shield"/></svg></span><h3>You approve the big things</h3><p>Deleting, publishing, spending credits and full access always wait for a yes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" aria-label="Questions">
+      <div class="container narrow">
+        <h2 class="section-title center reveal-up">Questions</h2>
+        <details class="reveal-up"><summary>Do I need both a Claude and a ChatGPT plan?</summary><p>MultiQuest is built for both working together, each on your own plan. You connect them on first launch with Install and Sign in buttons.</p></details>
+        <details class="reveal-up"><summary>Does MultiQuest see my passwords or API keys?</summary><p>No. Sign-in happens in your browser through the official tools. API keys in your environment are removed before the CLIs start.</p></details>
+        <details class="reveal-up"><summary>Which Mac do I need?</summary><p>A Mac running macOS 14 Sonoma or later.</p></details>
+        <details class="reveal-up"><summary>Can I choose who leads?</summary><p>Yes. The lead is picked automatically, but you can set a fixed lead and a step limit in the sidebar, or type <code>/lead</code>.</p></details>
+        <details class="reveal-up"><summary>How many people can share a project?</summary><p>Up to 8. Everyone uses their own Claude and ChatGPT plans on their own Mac, and the result comes back in one shared chat.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section cta" id="download" aria-label="Download">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container cta-inner">
+        <img class="cta-emblem" src="assets/emblem.png" alt="" width="220" height="220">
+        <h2 class="cta-title reveal-up">Put both AIs <span class="grad">to work.</span></h2>
+        <p class="section-sub center reveal-up">MultiQuest for Mac. Claude and ChatGPT, working together for you and your team.</p>
+        <div class="hero-cta center reveal-up">
+          <a class="btn btn-primary btn-lg btn-download magnetic" data-download href="#download">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-download-label>Download for Mac</span>
+            <span class="soon" data-download-soon>Coming soon</span>
+          </a>
+        </div>
+        <p class="hero-meta center" data-download-meta>macOS 14 Sonoma or later · Uses your own Claude and ChatGPT plans</p>
+        <p class="hero-meta center" data-download-help hidden>First time you open it, macOS asks you to approve it once: System Settings › Privacy &amp; Security › Open Anyway.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="assets/wordmark-dark.png" alt="MultiQuest" width="130" height="27">
+      <p>Claude is a trademark of Anthropic. ChatGPT is a trademark of OpenAI. MultiQuest is an independent app and is not affiliated with either company.</p>
+      <p class="copy">© <span data-year>2026</span> MultiQuest</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ APP WINDOW (cloned into each [data-window]) ============ -->
+  <template id="app-window">
+    <div class="mac">
+      <aside class="mac-side">
+        <div class="mac-titlebar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <img src="assets/emblem.png" alt="" class="side-emblem">
+          <img src="assets/wordmark-light.png" alt="" class="side-wordmark">
+          <svg class="i side-toggle"><use href="#i-sidebar"/></svg>
+        </div>
+        <div class="side-scroll">
+          <div class="side-sec">
+            <div class="side-h"><svg class="i chev open"><use href="#i-chev-right"/></svg>PROJECTS</div>
+            <div class="proj active"><svg class="i"><use href="#i-folder"/></svg>Kaapi Lab website</div>
+            <div class="proj"><svg class="i"><use href="#i-folder"/></svg>Habit tracker app</div>
+            <div class="proj"><svg class="i"><use href="#i-folder"/></svg>Launch film</div>
+          </div>
+          <div class="side-sec">
+            <div class="side-h"><svg class="i chev open"><use href="#i-chev-right"/></svg>YOUR TEAM · 3</div>
+            <div class="team-row">
+              <span class="av" style="--c:#6b5cf2">A</span><span class="av" style="--c:#1aa37f">M</span><span class="av" style="--c:#e0a63a">S</span>
+              <small>3 of 8 · Shared mode</small>
+            </div>
+          </div>
+          <div class="side-sec">
+            <div class="side-h plain">USAGE</div>
+            <div class="acct">
+              <div class="acct-head"><span class="logo-tile claude" aria-hidden="true"></span><div><b>Claude</b><em class="plan claude">Max</em><small class="ok">Connected</small></div></div>
+              <div class="ub"><div class="ub-top"><span>5-hour limit</span><span>34%</span></div><div class="ub-track"><i style="width:34%;background:var(--claude)"></i></div></div>
+              <div class="ub"><div class="ub-top"><span>Weekly</span><span>12%</span></div><div class="ub-track"><i style="width:12%;background:var(--claude)"></i></div></div>
+            </div>
+            <div class="acct">
+              <div class="acct-head"><span class="logo-tile gpt" aria-hidden="true"></span><div><b>ChatGPT</b><em class="plan gpt">Plus</em><small class="ok">Connected</small></div></div>
+              <div class="ub"><div class="ub-top"><span>5-hour limit</span><span>58%</span></div><div class="ub-track"><i style="width:58%;background:var(--gpt)"></i></div></div>
+              <div class="ub"><div class="ub-top"><span>Weekly</span><span>27%</span></div><div class="ub-track"><i style="width:27%;background:var(--gpt)"></i></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="side-profile"><span class="av me">A</span><div><b>Asha</b><small>Signed in</small></div></div>
+        <div class="side-foot">
+          <span class="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</span>
+          <span class="sp"></span>
+          <svg class="i"><use href="#i-keyboard"/></svg>
+          <svg class="i"><use href="#i-help"/></svg>
+        </div>
+      </aside>
+
+      <section class="mac-main">
+        <div class="tabstrip">
+          <span class="tab on"><span class="duo"><span class="logo-tile claude xs" aria-hidden="true"></span><span class="logo-tile gpt xs" aria-hidden="true"></span></span>Room</span>
+          <span class="tab"><span class="logo-tile claude xs" aria-hidden="true"></span>Claude</span>
+          <span class="tab"><span class="logo-tile gpt xs" aria-hidden="true"></span>ChatGPT</span>
+          <span class="tab-plus"><svg class="i"><use href="#i-plus"/></svg></span>
+          <span class="tab-sp"></span>
+          <span class="copy-link"><svg class="i"><use href="#i-link"/></svg>Copy link</span>
+        </div>
+
+        <div class="chat">
+          <div class="msg me w-ask">
+            <div class="bubble"><span class="typed" data-typed>Design a hero for Kaapi Lab, our coffee roastery. Warm, minimal, with a short tagline.</span></div>
+          </div>
+
+          <div class="workcard w-card">
+            <div class="wc-head">
+              <span class="duo big"><span class="logo-tile claude" aria-hidden="true"></span><span class="logo-tile gpt" aria-hidden="true"></span></span>
+              <div class="wc-text">
+                <b class="wc-title"><span class="t-live">ChatGPT is drafting</span><span class="t-done">Claude and ChatGPT worked on this</span></b>
+                <small>Design · ChatGPT leads · <span class="wc-steps">4 steps · 1m 12s · </span><span class="wc-toggle">Show conversation</span></small>
+              </div>
+              <span class="dots"><i></i><i></i><i></i></span>
+              <svg class="i wc-chev"><use href="#i-chev-right"/></svg>
+            </div>
+            <div class="wc-body">
+              <div class="step s1"><span class="logo-tile gpt sm" aria-hidden="true"></span><div><b>ChatGPT <em>Draft</em></b><p>Full-bleed roaster photo, serif headline “Roasted slow. Shared fast.”, two buttons.</p></div></div>
+              <div class="step s2"><span class="logo-tile claude sm" aria-hidden="true"></span><div><b>Claude <em>Review</em></b><p>Darken the left of the photo so the text passes contrast, and add alt text.</p></div></div>
+              <div class="step s3"><span class="logo-tile gpt sm" aria-hidden="true"></span><div><b>ChatGPT <em>Revise</em></b><p>Added a gradient, alt text and a lighter nav. Kept one primary button.</p></div></div>
+              <div class="step s4"><span class="logo-tile claude sm" aria-hidden="true"></span><div><b>Claude <em>Approved</em></b><p>Looks right. Ship it.</p></div></div>
+            </div>
+          </div>
+
+          <div class="msg ai w-final">
+            <span class="logo-tile gpt" aria-hidden="true"></span>
+            <div class="ai-body">
+              <b>ChatGPT</b>
+              <p>Here’s the hero, reviewed with Claude. Files are in <code>site/hero/</code>.</p>
+              <div class="preview">
+                <img class="pv-photo" src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="" loading="lazy" decoding="async">
+                <div class="pv-shade"></div>
+                <div class="pv-nav"><b>KAAPI&nbsp;LAB</b><span>Shop</span><span>Origins</span><span>Subscriptions</span><span>Visit</span><span class="pv-cart">Cart (0)</span></div>
+                <div class="pv-copy">
+                  <small>Small-batch · Single origin</small>
+                  <strong>Roasted slow.<br>Shared fast.</strong>
+                  <p>Fresh beans roasted every Monday and at your door by Thursday.</p>
+                  <div class="pv-btns"><span class="pv-btn">Order beans</span><span class="pv-btn ghost">Our origins</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer">
+            <span class="cbtn"><svg class="i"><use href="#i-plus"/></svg></span>
+            <span class="c-ph">Ask my Claude &amp; ChatGPT</span>
+            <span class="cbtn"><svg class="i"><use href="#i-mic"/></svg></span>
+            <span class="cbtn send-btn"><svg class="i"><use href="#i-arrow-up"/></svg></span>
+          </div>
+          <div class="pickers">
+            <span class="picker"><span class="logo-tile claude xxs" aria-hidden="true"></span><b>Opus 5.5</b><span class="dim">·</span><span class="mut">High</span><svg class="i"><use href="#i-chev-down"/></svg></span>
+            <span class="picker"><span class="logo-tile gpt xxs" aria-hidden="true"></span><b>Default model</b><span class="dim">·</span><span class="mut">Default effort</span><svg class="i"><use href="#i-chev-down"/></svg></span>
+            <span class="tab-sp"></span>
+            <span class="folder-label"><svg class="i"><use href="#i-folder"/></svg>kaapi-lab</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </template>
+
+  <script src="main.js?v=7"></script>
+</body>
+</html>
