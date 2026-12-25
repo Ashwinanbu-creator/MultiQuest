@@ -51,6 +51,12 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
   }
 
+  function showOpenSteps() {
+    const dialog = $("#open-steps");
+    if (dialog && !dialog.open && dialog.showModal) dialog.showModal();
+  }
+  $$("[data-open-steps]").forEach((link) => link.addEventListener("click", (e) => { e.preventDefault(); showOpenSteps(); }));
+
   function setupDownload() {
     const ready = typeof release.dmgUrl === "string" && release.dmgUrl.trim() !== "";
     $$("[data-download]").forEach((btn) => {
@@ -58,6 +64,8 @@
         btn.href = release.dmgUrl;
         btn.setAttribute("download", "");
         btn.removeAttribute("aria-disabled");
+        // The download starts, and the steps for opening it the first time show.
+        btn.addEventListener("click", () => setTimeout(showOpenSteps, 300));
         $$("[data-download-soon]", btn).forEach((el) => el.remove());
       } else {
         btn.setAttribute("aria-disabled", "true");

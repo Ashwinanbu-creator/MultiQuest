@@ -11,8 +11,8 @@
   <meta property="og:image" content="assets/app-icon.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="config.js?v=12"></script>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script src="config.js?v=13"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -507,10 +507,26 @@
           </a>
         </div>
         <p class="hero-meta center" data-download-meta>macOS 14 Sonoma or later · Uses your own Claude and ChatGPT plans</p>
-        <p class="hero-meta center" data-download-help hidden>First time you open it, macOS asks you to approve it once: System Settings › Privacy &amp; Security › Open Anyway.</p>
+        <p class="hero-meta center" data-download-help hidden>First time you open it, your Mac asks you to allow it once: System Settings › Privacy &amp; Security › Allow applications from: App Store &amp; Known Developers › Open Anyway. <a href="#" data-open-steps>See the steps</a></p>
       </div>
     </section>
   </main>
+
+  <dialog class="open-steps" id="open-steps" aria-labelledby="open-steps-title">
+    <form method="dialog">
+      <p class="kicker">Your download has started</p>
+      <h2 id="open-steps-title">Before you open MultiQuest</h2>
+      <p class="open-steps-sub">MultiQuest isn't from the App Store yet, so your Mac asks you to allow it the first time. Do this once:</p>
+      <ol>
+        <li>Open the downloaded <b>MultiQuest</b> file and drag <b>MultiQuest</b> into <b>Applications</b>.</li>
+        <li>Open MultiQuest from Applications. Your Mac says it can't be opened: click <b>Done</b>.</li>
+        <li>Open <b>System Settings &rarr; Privacy &amp; Security</b>. Under <b>Allow applications from</b>, switch <b>App Store</b> to <b>App Store &amp; Known Developers</b>.</li>
+        <li>Just below, next to &ldquo;MultiQuest was blocked&rdquo;, click <b>Open Anyway</b>, enter your Mac password, then click <b>Open</b>.</li>
+      </ol>
+      <p class="open-steps-sub">After that MultiQuest opens normally, and it updates itself from then on.</p>
+      <button class="btn btn-primary" value="ok">Got it</button>
+    </form>
+  </dialog>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -640,6 +656,6 @@
     </div>
   </template>
 
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=13"></script>
 </body>
 </html>

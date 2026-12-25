@@ -815,3 +815,15 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(255,255,255,
 @keyframes playhead { from { left: 0; } to { left: calc(100% - 2px); } }
 .tl-audio { height: 14px; border-radius: 6px; background: rgba(26,163,127,.12); overflow: hidden; }
 .tl-audio i { display: block; height: 100%; background: repeating-linear-gradient(90deg, rgba(26,163,127,.7) 0 2px, transparent 2px 5px); mask-image: linear-gradient(180deg, transparent 20%, #000 50%, transparent 80%); -webkit-mask-image: linear-gradient(180deg, transparent 20%, #000 50%, transparent 80%); }
+
+/* The steps for opening MultiQuest the first time, shown after Download. */
+.open-steps { max-width: 560px; width: calc(100% - 32px); padding: 32px; border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: var(--radius); background: var(--card); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.open-steps::backdrop { background: rgba(8,6,5,.66); backdrop-filter: blur(6px); }
+.open-steps h2 { margin: 4px 0 10px; font-size: 26px; }
+.open-steps .kicker { margin: 0; }
+.open-steps-sub { color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+.open-steps ol { margin: 0 0 16px; padding-left: 22px; line-height: 1.55; }
+.open-steps li { margin-bottom: 10px; }
+.open-steps li b { color: var(--text); }
+.open-steps .btn { margin-top: 4px; }
