@@ -9,8 +9,8 @@
  *   version: "1.0.0"
  */
 window.MULTIQUEST_RELEASE = {
-  dmgUrl: "https://github.com/Ashwinanbu-creator/MultiQuest/releases/download/v1.2.0/MultiQuest-1.2.0.dmg",
-  version: "1.2.0",
+  dmgUrl: "https://github.com/Ashwinanbu-creator/MultiQuest/releases/download/v1.2.1/MultiQuest-1.2.1.dmg",
+  version: "1.2.1",
   size: "15.8 MB",
   requirement: "macOS 14 Sonoma or later",
 };
