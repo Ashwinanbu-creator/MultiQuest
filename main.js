@@ -81,7 +81,7 @@
     if (ready && release.version) parts.push(`Version ${release.version}`);
     if (ready && release.size) parts.push(release.size);
     parts.push(release.requirement || "macOS 14 Sonoma or later");
-    if (!ready) parts.push("Uses your own Claude and ChatGPT plans");
+    if (!ready) parts.push("Uses your own AI plans");
     $$("[data-download-meta]").forEach((el) => (el.textContent = parts.join(" · ")));
     // Not signed by Apple yet: say how to open it the first time.
     $$("[data-download-help]").forEach((el) => (el.hidden = !ready));
