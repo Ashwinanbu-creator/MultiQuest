@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Join a project in MultiQuest</title>
+  <meta property="og:title" content="Join a project in MultiQuest">
+  <meta property="og:description" content="You're invited to a MultiQuest project. Open the link on your Mac to join.">
+  <meta property="og:image" content="https://ashwinanbu-creator.github.io/MultiQuest/assets/app-icon.png">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <script src="../config.js?v=17"></script>
+  <style>
+    :root { --bg:#0f0c0b; --card:#1c1714; --line:rgba(255,240,230,.09); --text:#f6efe9; --muted:#a89d95;
+            --coral:#ec6a43; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Arial,sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text);
+           font-family:var(--font); padding:24px; }
+    .card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:22px;
+            padding:36px 32px; text-align:center; }
+    img { width:84px; height:84px; }
+    h1 { font-size:24px; margin:18px 0 8px; }
+    p { color:var(--muted); line-height:1.5; margin:0 0 22px; }
+    .open { display:inline-block; background:var(--coral); color:#fff; text-decoration:none; font-weight:600;
+            padding:12px 26px; border-radius:999px; }
+    .open:hover { filter:brightness(1.08); }
+    .small { font-size:14px; margin:22px 0 0; }
+    .small a { color:var(--text); }
+    .bad { display:none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="../assets/app-icon.png" alt="">
+    <div id="ok">
+      <h1>Join the project in MultiQuest</h1>
+      <p>You've been invited to a MultiQuest project. MultiQuest should open on your Mac; if it doesn't, press the button.</p>
+      <a class="open" id="open" href="#">Open in MultiQuest</a>
+      <p class="small">Don't have MultiQuest yet? <a id="download" href="../">Download it for Mac</a>, open it once, then click your link again.</p>
+    </div>
+    <div id="bad" class="bad">
+      <h1>This link isn't complete</h1>
+      <p>Ask the person who invited you to copy the link again from MultiQuest (Copy link, top right).</p>
+      <a class="open" href="../">Go to MultiQuest</a>
+    </div>
+  </main>
+  <script>
+    // The invite token is after the #, so it never reaches the web server.
+    (function () {
+      var token = (location.hash || "").replace(/^#/, "");
+      if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) {
+        document.getElementById("ok").style.display = "none";
+        document.getElementById("bad").style.display = "block";
+        return;
+      }
+      var app = "multiquest://join/" + token;
+      document.getElementById("open").href = app;
+      var release = window.MULTIQUEST_RELEASE || {};
+      if (release.dmgUrl) document.getElementById("download").href = release.dmgUrl;
+      // Try to open the app straight away (Macs only; elsewhere the page explains).
+      if (/Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent)) {
+        setTimeout(function () { location.href = app; }, 300);
+      }
+    })();
+  </script>
+</body>
+</html>
